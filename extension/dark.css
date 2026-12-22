@@ -1,0 +1,32 @@
+/* #force-dark-filter is defined in content.js. It flips lightness, and applying
+   it a second time undoes that, which is how media keeps its real colours. */
+@media screen {
+  html[data-force-dark] {
+    background-color: var(--force-dark-bg, #fff) !important;
+    color-scheme: light !important;
+    filter: url("#force-dark-filter") !important;
+  }
+
+  /* :where() keeps specificity equal, so the later rules below win. */
+  html[data-force-dark]
+    :where(
+      img,
+      video,
+      embed,
+      object,
+      svg image,
+      iframe[allowfullscreen],
+      iframe[allow*="fullscreen"],
+      [style*="url("]:empty
+    ) {
+    filter: url("#force-dark-filter") !important;
+  }
+
+  /* The top layer is drawn outside <html>, so its filter doesn't reach it. */
+  html[data-force-dark] :where(dialog:modal, :popover-open, :fullscreen) {
+    filter: url("#force-dark-filter") !important;
+  }
+  html[data-force-dark] :where(img, video, embed, object, iframe):fullscreen {
+    filter: none !important;
+  }
+}

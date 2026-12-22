@@ -1,0 +1,97 @@
+:root {
+  color-scheme: dark;
+  --bg: #17171a;
+  --line: #2c2c31;
+  --text: #f1f1f3;
+  --muted: #a3a3ad;
+  --accent: #e11d48;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  width: 300px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+main { padding: 6px 16px 12px; }
+#notice { margin: 10px 0 4px; color: var(--muted); }
+
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+label:has(:disabled) { opacity: 0.5; cursor: default; }
+label span { min-width: 0; }
+
+small {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+input {
+  flex: none;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  padding: 2px;
+  appearance: none;
+  border-radius: 10px;
+  background: #56565f;
+  cursor: inherit;
+  transition: background 0.15s;
+}
+input::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.15s;
+}
+input:checked { background: var(--accent); }
+input:checked::before { translate: 16px; }
+
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+section { margin-top: 6px; border-top: 1px solid var(--line); }
+h2 { margin: 12px 0 4px; color: var(--muted); font-size: 12px; font-weight: 500; }
+ul { max-height: 200px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+li { display: flex; align-items: center; gap: 8px; }
+li span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+li button {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+li button:hover { background: var(--line); color: var(--text); }
+li button:focus-visible { outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  input, input::before { transition: none; }
+}

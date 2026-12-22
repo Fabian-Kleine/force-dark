@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Force Dark</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <p id="notice" hidden>Chrome doesn't allow extensions to change this page.</p>
+      <div id="toggles">
+        <label id="site-row">
+          <span>Whole site<small id="site-name"></small></span>
+          <input type="checkbox" role="switch" id="site" />
+        </label>
+        <label>
+          <span>Only this page<small id="page-name"></small></span>
+          <input type="checkbox" role="switch" id="page" />
+        </label>
+      </div>
+      <section id="saved" hidden>
+        <h2>Always dark</h2>
+        <ul id="list"></ul>
+      </section>
+    </main>
+    <script src="rules.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
